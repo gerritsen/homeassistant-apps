@@ -2,4 +2,12 @@
 
 # homeassistant-apps
 
-Created in [T3 Code](https://t3.codes).
+Home Assistant app definitions for prebuilt images published to GitHub Container Registry.
+
+| App | Image |
+| --- | --- |
+| [Hermes Agent](hermes/README.md) | `ghcr.io/gerritsen/hermes-ha-addon:1.3.16-amd64` |
+
+[Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgerritsen%2Fhomeassistant-apps), or add `https://github.com/gerritsen/homeassistant-apps` under **Settings → Apps → Install app → ⋮ → Repositories**.
+
+For a private image package, open **Settings → Apps → Install app → ⋮ → Registries** and add `ghcr.io` with your GitHub username and a classic personal access token that has `read:packages`.
