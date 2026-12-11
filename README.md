@@ -6,7 +6,7 @@ Home Assistant app definitions for prebuilt images published to GitHub Container
 
 | App | Image |
 | --- | --- |
-| [Hermes Agent](hermes/README.md) | `ghcr.io/gerritsen/hermes-ha-addon:1.3.16-amd64` |
+| [Hermes HA Lite](hermes/README.md) | `ghcr.io/gerritsen/hermes-ha-lite:1.0.2-1` |
 
 [Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgerritsen%2Fhomeassistant-apps), or add `https://github.com/gerritsen/homeassistant-apps` under **Settings → Apps → Install app → ⋮ → Repositories**.
 
