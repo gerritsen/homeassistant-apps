@@ -1,6 +1,6 @@
 name: Hermes HA Lite
 slug: hermes_ha_lite
-version: "1.0.2-1"
+version: "1.0.2-2"
 description: Official Hermes Agent with a private dashboard and compact backups
 image: ghcr.io/gerritsen/hermes-ha-lite
 arch:
@@ -13,24 +13,26 @@ ingress_port: 49169
 ingress_stream: true
 panel_admin: true
 panel_icon: mdi:robot
+map:
+  - app_config:rw
 options: {}
 schema:
   dashboard_password: password
 backup_exclude:
-  - hermes/cache
-  - hermes/.cache
-  - hermes/logs
-  - hermes/tmp
-  - hermes/installs
-  - hermes/.npm
-  - hermes/profiles/*/cache
-  - hermes/profiles/*/.cache
-  - hermes/profiles/*/logs
-  - hermes/profiles/*/tmp
-  - hermes/profiles/*/installs
-  - hermes/audio_cache
-  - hermes/image_cache
-  - hermes/gateway-starts.log
-  - hermes/profiles/*/audio_cache
-  - hermes/profiles/*/image_cache
-  - hermes/profiles/*/gateway-starts.log
+  - .hermes/cache
+  - .hermes/.cache
+  - .hermes/logs
+  - .hermes/tmp
+  - .hermes/installs
+  - .hermes/.npm
+  - .hermes/profiles/*/cache
+  - .hermes/profiles/*/.cache
+  - .hermes/profiles/*/logs
+  - .hermes/profiles/*/tmp
+  - .hermes/profiles/*/installs
+  - .hermes/audio_cache
+  - .hermes/image_cache
+  - .hermes/gateway-starts.log
+  - .hermes/profiles/*/audio_cache
+  - .hermes/profiles/*/image_cache
+  - .hermes/profiles/*/gateway-starts.log

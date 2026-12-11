@@ -9,7 +9,11 @@ The dashboard is available through Supervisor ingress only. No host ports, Home 
 
 ## Storage and recovery
 
-Hermes uses `/data/hermes`. Home Assistant backups retain the native configuration, .env, provider credentials, memories, skills, sessions, databases, profiles, workspace and installed plugin files. Protect backups as secrets. Files outside this directory, including the container user's home at `/opt/data`, are disposable.
+From version 1.0.2-2, Hermes uses `/config/.hermes` in the app's own configuration folder. With Samba enabled this is `app_configs/<repository-id>_hermes_ha_lite/.hermes` (also available under `addon_configs`). Enable hidden files to see it. Anyone with share access may read credentials or change agent behavior. Restrict access to trusted administrators and stop the app before copying files.
+
+Supervisor keeps the dashboard password in its private options. Credentials supplied through the old app's options may need to be entered again. If Lite detects an existing private home from version 1.0.2-1, it stops without moving or merging it. Restore the earlier release and export that home before switching storage.
+
+ Home Assistant backups retain the native configuration, .env, provider credentials, memories, skills, sessions, databases, profiles, workspace and installed plugin files. Protect backups as secrets. Files outside this directory, including the container user's home at `/opt/data`, are disposable.
 
 The manifest excludes Hermes caches (including audio and image caches), logs, temporary files and dependency generations from backups. Keep important attachments in the workspace. Excluded files can still use live disk space. Session history, workspaces, plugin data and Hermes configuration snapshots can still grow.
 

@@ -4,7 +4,9 @@ This catalog entry installs the prebuilt amd64 image from GHCR. See the [setup g
 
 ## Switching from Hermes Agent
 
-Lite replaces the previous listing. Its new slug creates a separate app with private storage. Your previous app data and settings are not imported automatically. Back up the old app and keep it installed until you have verified your data. Stop its gateway and disable start on boot before running Lite with the same accounts or scheduled jobs.
+Lite replaces the previous listing. Its new slug creates a separate app with a dedicated configuration folder. Your previous app data and settings are not imported automatically. Back up the old app and keep it installed until you have verified your data. Stop its gateway and disable start on boot before running Lite with the same accounts or scheduled jobs.
+
+For a first import, keep both apps stopped and use the Samba app configuration share. Copy the native Hermes configuration, credentials, databases, memories, skills, sessions and scheduled jobs into the empty Lite `.hermes` folder. Omit the old runtime, caches, logs, locks and PID files. Check that the copied credentials are still valid and review scheduled jobs before enabling start on boot. See [storage and recovery](DOCS.md#storage-and-recovery).
 
 ## Updating the catalog
 
