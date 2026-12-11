@@ -1,4 +1,4 @@
 configuration:
   dashboard_password:
-    name: Dashboard password
+    name: Webapp password
     description: Use at least 12 characters. Sign in as hermes and restart the app after changing the password.

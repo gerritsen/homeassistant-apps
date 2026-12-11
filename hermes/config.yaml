@@ -1,7 +1,7 @@
 name: Hermes HA Lite
 slug: hermes_ha_lite
-version: "1.0.2-2"
-description: Official Hermes Agent with a private dashboard and compact backups
+version: "1.0.2-3"
+description: Official Hermes Agent with a private Webapp and compact backups
 image: ghcr.io/gerritsen/hermes-ha-lite
 arch:
   - amd64
