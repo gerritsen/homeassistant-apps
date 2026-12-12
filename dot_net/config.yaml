@@ -1,0 +1,18 @@
+name: Home Assistant .NET
+version: "1.0.1"
+image: ghcr.io/gerritsen/homeassistant-dotnet-app
+slug: dot_net
+description: Translate Shelly HTTP requests into Home Assistant light toggles.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+homeassistant_api: true
+watchdog: "http://[HOST]:[PORT:8080]/health"
+ports:
+  8080/tcp: 9999
+ports_description:
+  8080/tcp: Unauthenticated Shelly requests from the trusted local network
+options: {}
+schema: {}
