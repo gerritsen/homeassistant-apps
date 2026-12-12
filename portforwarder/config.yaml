@@ -1,0 +1,13 @@
+name: TCP Port Forwarder
+version: "1.0.1"
+image: ghcr.io/gerritsen/homeassistant-portforwarder
+slug: portforwarder
+description: Forward incoming TCP connections on port 3389 to a fixed LAN destination.
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+host_network: true
+options: {}
+schema: {}

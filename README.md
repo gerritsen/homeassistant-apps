@@ -11,6 +11,7 @@ Home Assistant app definitions for prebuilt images published to GitHub Container
 | [Home Assistant .NET](dot_net/README.md) | `ghcr.io/gerritsen/homeassistant-dotnet-app` |
 | [Let's Encrypt for Synology](synology_ssl/README.md) | `ghcr.io/gerritsen/homeassistant-letsencrypt-synology` |
 | [Plan Sharer](plan_sharer/README.md) | `ghcr.io/gerritsen/homeassistant-plan-sharer` |
+| [TCP Port Forwarder](portforwarder/README.md) | `ghcr.io/gerritsen/homeassistant-portforwarder` |
 | [Waiting.info MCP](waiting_info_mcp/README.md) | `ghcr.io/gerritsen/homeassistant-waiting.info-mcp` |
 
 [Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgerritsen%2Fhomeassistant-apps), or add `https://github.com/gerritsen/homeassistant-apps` under **Settings → Apps → Install app → ⋮ → Repositories**.
