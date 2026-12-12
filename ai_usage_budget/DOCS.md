@@ -13,6 +13,14 @@ The app supports `amd64`. Claude usage uses Anthropic's undocumented
 subscription usage endpoint and is intended for private use. Claude is always
 available; connect it from the provider authentication page.
 
+## Backups
+
+Home Assistant skips the unpacked Copilot CLI and Codex plugin downloads.
+The app keeps new Copilot runtime files in the container. Codex still uses
+its plugin directories under `/data/openai`. Existing files stay on disk.
+After a restore, the CLIs may need to download or unpack files again.
+Backups still contain provider credentials and should be kept private.
+
 ## Tailscale access
 
 Enable **Enable Tailscale** in the app configuration and restart the app. Open
