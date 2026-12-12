@@ -1,0 +1,17 @@
+name: Waiting.info MCP
+version: "1.0.2"
+image: ghcr.io/gerritsen/homeassistant-waiting.info-mcp
+slug: waiting_info_mcp
+description: Read-only MCP tools for theme park wait times, hours, and show schedules.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+discovery:
+  - mcp
+watchdog: "http://[HOST]:[PORT:8080]/health"
+ports:
+  8080/tcp: null
+ports_description:
+  8080/tcp: Streamable HTTP MCP endpoint for clients on the local network
