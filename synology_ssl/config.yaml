@@ -1,0 +1,41 @@
+name: Let's Encrypt for Synology
+version: "0.8.2"
+slug: letsencrypt-synology
+description: Issue and deploy Let's Encrypt certificates to Synology DSM.
+image: ghcr.io/gerritsen/homeassistant-letsencrypt-synology
+url: https://github.com/gerritsen/homeassistant-apps/tree/main/synology_ssl
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+options:
+  synologyUsername: null
+  synologyPassword: null
+  synologyScheme: "http"
+  synologyHost: null
+  synologyInsecure: false
+  synologyCreateCertificate: false
+  certDns: "dns_cf"
+  certDomainDms: null
+schema:
+  cloudflareEmail: "str?"
+  cloudflareToken: "password?"
+  cloudflareAccountId: "str?"
+  cloudflareZoneId: "str?"
+  acmeEmail: "email?"
+  synologyUsername: "str"
+  synologyPassword: "password"
+  synologyTotpSecret: "password?"
+  synologyDeviceName: "str?"
+  synologyDeviceId: "password?"
+  synologyScheme: "str"
+  synologyHost: "str"
+  synologyPort: "str?"
+  synologyInsecure: "bool"
+  synologyCreateCertificate: "bool"
+  synologyCertificateDms: "str?"
+  synologyCertificateDrive: "str?"
+  certDns: "str"
+  certDomainDms: "str"
+  certDomainDrive: "str?"
