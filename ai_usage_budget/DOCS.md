@@ -13,6 +13,15 @@ The app supports `amd64`. Claude usage uses Anthropic's undocumented
 subscription usage endpoint and is intended for private use. Claude is always
 available; connect it from the provider authentication page.
 
+## Gemini limits through Google Antigravity
+
+Open **Authenticate providers**, sign in as administrator and choose
+**Sign in with Google** under **Google Antigravity**. Open the provider link
+and paste the code or callback URL back into the masked field. Use a personal
+Google account. The bundled Antigravity CLI reads Gemini limits every five
+minutes after sign-in. **Disconnect** removes the local sign-in and its
+quota-reading copy. It leaves the Google account grant in place.
+
 ## Backups
 
 Home Assistant skips the unpacked Copilot CLI and Codex plugin downloads.

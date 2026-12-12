@@ -1,6 +1,6 @@
 # AI Usage Budget
 
-An amd64 dashboard for Codex, Claude and GitHub Copilot usage.
+An amd64 dashboard for Codex, Claude, Gemini and GitHub Copilot usage.
 
 Add the [catalog](../README.md) and configure GHCR access with a GitHub account
 that can read the private image. Install AI Usage Budget, set an administrator
