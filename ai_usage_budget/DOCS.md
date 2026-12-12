@@ -1,0 +1,37 @@
+# AI Usage Budget Home Assistant app
+
+This app runs the AI Usage Budget dashboard inside Home Assistant OS. Open it
+from the app page using **Open Web UI** or the sidebar panel. Ingress supplies
+the Home Assistant access boundary; the app's administrator password still
+protects provider connection actions.
+
+Set an administrator password before starting the app. Provider credentials
+are created through the dashboard's provider authentication page and are kept
+in the app's persistent `/data` volume.
+
+The app supports `amd64`. Claude usage uses Anthropic's undocumented
+subscription usage endpoint and is intended for private use. Claude is always
+available; connect it from the provider authentication page.
+
+## Tailscale access
+
+Enable **Enable Tailscale** in the app configuration and restart the app. Open
+the browser login link in the app logs and sign in to your Tailscale account.
+If prompted, follow the second link to enable HTTPS/Serve for your tailnet.
+The logs then show the dashboard's `https://ai-usage-budget.<tailnet>.ts.net`
+address. Use that address from a device connected to your tailnet. Tailnet
+access rules control who can connect; the app administrator password still
+protects provider connection actions. Ingress continues to work during setup.
+
+Tailscale runs inside this container in userspace mode without host networking,
+a TUN device, or additional network privileges. Serve proxies only to this
+dashboard on container-local port 8099. Subnet routing, exit-node advertising,
+Tailscale SSH, and tailnet DNS/route acceptance are disabled. Home Assistant
+is not published through this node. Funnel is not enabled.
+
+The device identity persists in `/data/tailscale` across updates and restarts.
+Disabling Tailscale and restarting stops tailnet access without deleting the
+identity. Backups contain that identity; avoid running a restored copy and the
+original simultaneously. Remove the device from the Tailscale admin console
+to revoke its membership. For standalone Docker, set `TAILSCALE_ENABLED=true`
+and optionally `TAILSCALE_HOSTNAME`; Serve targets port 8080 instead.

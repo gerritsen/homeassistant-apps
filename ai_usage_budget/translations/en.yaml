@@ -1,0 +1,19 @@
+configuration:
+  tailscale_enabled:
+    name: Enable Tailscale
+    description: Expose only this dashboard on your tailnet. Follow the browser login link in the app logs.
+  tailscale_hostname:
+    name: Tailscale hostname
+    description: Device name for this add-on in your tailnet (lowercase letters, digits, and hyphens).
+  admin_password:
+    name: Administrator password
+    description: Password used by the app's provider connection page.
+  openai_expected_plan:
+    name: Expected OpenAI plan
+    description: Plan label used to detect an account mismatch.
+  claude_poll_interval_seconds:
+    name: Claude poll interval
+    description: Minimum interval between Claude usage requests.
+  claude_include_extra_usage:
+    name: Include Claude extra usage
+    description: Include monthly extra-usage data when returned by Claude.
