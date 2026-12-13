@@ -1,0 +1,92 @@
+name: Propose Hermes HA Lite update
+
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: hermes-catalog-update
+
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.latest.outputs.version }}
+    steps:
+      - id: latest
+        name: Find the newest published image tag
+        env:
+          READER: ${{ secrets.HERMES_RELEASE_READER }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key" "$key.hosts"' EXIT
+          printf '%s\n' "$READER" | tr -d '\r' > "$key"
+          unset READER
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$key.hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key.hosts"
+          version=$(git ls-remote --refs --tags git@github.com:gerritsen/hermes-ha-lite.git 'refs/tags/published/*' |
+            sed -nE 's|^.*refs/tags/published/([0-9]+\.[0-9]+\.[0-9]+-[0-9]+)$|\1|p' | sort -V | tail -1)
+          if [[ -z "$version" ]]; then echo "No published versions yet"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  propose:
+    needs: discover
+    if: needs.discover.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Propose a version bump once per release
+        env:
+          VERSION: ${{ needs.discover.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(sed -nE 's/^version: "([0-9]+\.[0-9]+\.[0-9]+-[0-9]+)"$/\1/p' hermes/config.yaml)
+          test -n "$current"
+          if [[ "$current" == "$VERSION" ]] || ! printf '%s\n' "$current" "$VERSION" | sort -V -C; then
+            echo "Catalog already at $current or newer than $VERSION"
+            exit 0
+          fi
+          branch="updates/hermes-$VERSION"
+          existing=$(gh pr list --state all --head "$branch" --base main --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Already proposed in $existing"
+            exit 0
+          fi
+          image=ghcr.io/gerritsen/hermes-ha-lite
+          grep -Fxq "image: $image" hermes/config.yaml
+          git switch -c "$branch"
+          python3 - "$current" "$VERSION" "$image" <<'PY'
+          from pathlib import Path
+          import sys
+          old, new, image = sys.argv[1:]
+          for path, template in [(Path("hermes/config.yaml"), 'version: "{}"'),
+                                 (Path("README.md"), '`' + image + ':{}`')]:
+              text = path.read_text()
+              if text.count(template.format(old)) != 1:
+                  raise SystemExit(f"Unexpected version in {path}")
+              path.write_text(text.replace(template.format(old), template.format(new)))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Hermes HA Lite to $VERSION" -- hermes/config.yaml README.md
+          # A previous attempt may have pushed the branch but failed to open the PR.
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git fetch origin "refs/heads/$branch"
+            git diff --exit-code HEAD FETCH_HEAD -- hermes/config.yaml README.md
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --head "$branch" --base main --title "Update Hermes HA Lite to $VERSION" \
+            --body "Updates the catalog from $current to $VERSION using the tested image $image:$VERSION. Merging makes this release available in Home Assistant."

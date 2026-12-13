@@ -10,6 +10,11 @@ For a first import, keep both apps stopped and use the Samba app configuration s
 
 ## Updating the catalog
 
-The separate Hermes HA Lite build repository publishes versioned images. Verify the new tag in GHCR before updating the version in [config.yaml](config.yaml) and the [catalog table](../README.md). Home Assistant uses the manifest version as the image tag.
+The [update workflow](../.github/workflows/hermes-update.yml) checks published
+Hermes HA Lite tags hourly or on manual dispatch. The discovery job uses
+the read-only `HERMES_RELEASE_READER` deploy key. A separate job uses this
+repository's Actions token to propose a newer image in the manifest and
+catalog table. Review and merge the PR to make the version available.
+Closing a PR skips that version. Home Assistant installation remains separate.
 
 The app icon is retained from [WolframRavenwolf/hermes-ha-addon](https://github.com/WolframRavenwolf/hermes-ha-addon) under its [MIT license](LICENSE).
