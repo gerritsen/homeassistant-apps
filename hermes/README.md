@@ -13,8 +13,8 @@ For a first import, keep both apps stopped and use the Samba app configuration s
 The [update workflow](../.github/workflows/hermes-update.yml) checks published
 Hermes HA Lite tags hourly or on manual dispatch. The discovery job uses
 the read-only `HERMES_RELEASE_READER` deploy key. A separate job uses this
-repository's Actions token to propose a newer image in the manifest and
-catalog table. Review and merge the PR to make the version available.
-Closing a PR skips that version. Home Assistant installation remains separate.
+repository's Actions token to commit a newer image directly to main, updating
+the manifest and catalog table together. The workflow never downgrades a version
+or force-pushes. Home Assistant installation remains separate.
 
 The app icon is retained from [WolframRavenwolf/hermes-ha-addon](https://github.com/WolframRavenwolf/hermes-ha-addon) under its [MIT license](LICENSE).

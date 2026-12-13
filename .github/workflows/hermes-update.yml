@@ -1,4 +1,4 @@
-name: Propose Hermes HA Lite update
+name: Update Hermes HA Lite
 
 on:
   schedule:
@@ -36,19 +36,17 @@ jobs:
           if [[ -z "$version" ]]; then echo "No published versions yet"; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-  propose:
+  update:
     needs: discover
     if: needs.discover.outputs.version != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v6
-      - name: Propose a version bump once per release
+      - name: Publish a newer version to the catalog
         env:
           VERSION: ${{ needs.discover.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -58,15 +56,8 @@ jobs:
             echo "Catalog already at $current or newer than $VERSION"
             exit 0
           fi
-          branch="updates/hermes-$VERSION"
-          existing=$(gh pr list --state all --head "$branch" --base main --json url --jq '.[0].url // empty')
-          if [[ -n "$existing" ]]; then
-            echo "Already proposed in $existing"
-            exit 0
-          fi
           image=ghcr.io/gerritsen/hermes-ha-lite
           grep -Fxq "image: $image" hermes/config.yaml
-          git switch -c "$branch"
           python3 - "$current" "$VERSION" "$image" <<'PY'
           from pathlib import Path
           import sys
@@ -81,12 +72,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update Hermes HA Lite to $VERSION" -- hermes/config.yaml README.md
-          # A previous attempt may have pushed the branch but failed to open the PR.
-          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
-            git fetch origin "refs/heads/$branch"
-            git diff --exit-code HEAD FETCH_HEAD -- hermes/config.yaml README.md
-          else
-            git push origin "HEAD:refs/heads/$branch"
-          fi
-          gh pr create --head "$branch" --base main --title "Update Hermes HA Lite to $VERSION" \
-            --body "Updates the catalog from $current to $VERSION using the tested image $image:$VERSION. Merging makes this release available in Home Assistant."
+          git push origin HEAD:refs/heads/main
