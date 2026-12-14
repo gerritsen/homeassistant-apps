@@ -2,6 +2,9 @@ configuration:
   tailscale_enabled:
     name: Enable Tailscale
     description: Expose only this dashboard on your tailnet. Follow the browser login link in the app logs.
+  tailscale_login_request:
+    name: Tailscale login request
+    description: Increase by one and restart to force a fresh sign-in link in the app logs. This can interrupt tailnet access. Leave the number unchanged after signing in.
   tailscale_hostname:
     name: Tailscale hostname
     description: Device name for this add-on in your tailnet (lowercase letters, digits, and hyphens).

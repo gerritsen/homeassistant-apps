@@ -1,5 +1,5 @@
 name: AI Usage Budget
-version: 0.1.45
+version: 0.1.46
 image: ghcr.io/gerritsen/homeassistant-ai-usage
 slug: ai_usage_budget
 description: Read-only dashboard for OpenAI Codex, Claude, Gemini and GitHub Copilot usage limits.
@@ -36,6 +36,7 @@ options:
   claude_poll_interval_seconds: 300
   claude_include_extra_usage: true
   tailscale_enabled: false
+  tailscale_login_request: 0
   tailscale_hostname: ai-usage-budget
 schema:
   admin_password: password
@@ -43,4 +44,5 @@ schema:
   claude_poll_interval_seconds: int(60,3600)
   claude_include_extra_usage: bool
   tailscale_enabled: bool
+  tailscale_login_request: int(0,2147483647)?
   tailscale_hostname: match(^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$)

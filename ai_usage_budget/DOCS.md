@@ -46,6 +46,15 @@ address. Use that address from a device connected to your tailnet. Tailnet
 access rules control who can connect; the app administrator password still
 protects provider connection actions. Ingress continues to work during setup.
 
+If you removed the device in the Tailscale admin console, restart this app
+and check the logs for a login link. If no link appears, use Home Assistant
+ingress to increase **Tailscale login request** by one (for example, from
+0 to 1), save, and restart. Open the new link in the logs and leave the
+number unchanged. Each new request forces sign-in once and can interrupt
+tailnet access. Keep the link private. No provider credentials need to be
+deleted. When migrating, stop the old app and disable its automatic startup
+before pairing this one. You can reuse the original hostname once the old device is removed.
+
 Tailscale runs inside this container in userspace mode without host networking,
 a TUN device, or additional network privileges. Serve proxies only to this
 dashboard on container-local port 8099. Subnet routing, exit-node advertising,
