@@ -1,5 +1,5 @@
 name: AI Usage Budget
-version: 0.1.44
+version: 0.1.45
 image: ghcr.io/gerritsen/homeassistant-ai-usage
 slug: ai_usage_budget
 description: Read-only dashboard for OpenAI Codex, Claude, Gemini and GitHub Copilot usage limits.

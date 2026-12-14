@@ -13,6 +13,12 @@ The app supports `amd64`. Claude usage uses Anthropic's undocumented
 subscription usage endpoint and is intended for private use. Claude is always
 available; connect it from the provider authentication page.
 
+## Compact display
+
+At 1080 x 480 the top-right countdown shows the dashboard connection.
+Green means connected, amber means reconnecting and red dashes mean offline.
+Open the dashboard in a taller window to see **Authenticate providers**.
+
 ## Gemini limits through Google Antigravity
 
 Open **Authenticate providers**, sign in as administrator and choose
