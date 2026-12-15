@@ -44,12 +44,13 @@ def published_versions(repo, private_key):
         hosts.write_text(GITHUB_HOST_KEY + "\n", encoding="ascii")
         ssh = shlex.join([
             "ssh", "-i", key.as_posix(), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+            "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=10",
             "-o", "StrictHostKeyChecking=yes", "-o", f"UserKnownHostsFile={hosts.as_posix()}",
         ])
         tags = subprocess.check_output([
             "git", "-c", f"core.sshCommand={ssh}", "ls-remote", "--refs", "--tags",
             f"git@github.com:gerritsen/{repo}.git", "refs/tags/published/*",
-        ], text=True)
+        ], text=True, timeout=60)
     for line in tags.splitlines():
         _, ref = line.split("\t", 1)
         match = re.fullmatch(rf"refs/tags/published/({VERSION})", ref)
