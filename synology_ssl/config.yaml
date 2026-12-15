@@ -1,5 +1,5 @@
 name: Let's Encrypt for Synology
-version: "0.8.2"
+version: "0.8.3"
 slug: letsencrypt-synology
 description: Issue and deploy Let's Encrypt certificates to Synology DSM.
 image: ghcr.io/gerritsen/homeassistant-letsencrypt-synology

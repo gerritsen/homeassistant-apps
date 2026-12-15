@@ -1,5 +1,5 @@
 name: Plan Sharer
-version: 0.2.4
+version: 0.2.5
 image: ghcr.io/gerritsen/homeassistant-plan-sharer
 slug: plan_sharer
 description: A private library of HTML plans and conversations, shared over Tailscale.
