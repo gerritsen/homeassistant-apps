@@ -17,3 +17,7 @@ Home Assistant app definitions for prebuilt images published to GitHub Container
 [Add this repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgerritsen%2Fhomeassistant-apps), or add `https://github.com/gerritsen/homeassistant-apps` under **Settings → Apps → Install app → ⋮ → Repositories**.
 
 For a private image package, open **Settings → Apps → Install app → ⋮ → Registries** and add `ghcr.io` with your GitHub username and a classic personal access token that has `read:packages`.
+
+The [catalog update workflow](.github/workflows/hermes-update.yml) checks for published Hermes HA Lite releases and successful tagged image builds from the other six app publishers hourly. It advances the catalog versions and can also be run manually from Actions.
+
+Set the repository Actions secret `APP_RELEASE_READER` to a fine-grained GitHub token with **Actions: Read-only** on the six source repositories listed in the [update script](.github/scripts/update-images.py).

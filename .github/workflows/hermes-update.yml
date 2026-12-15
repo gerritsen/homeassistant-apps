@@ -1,4 +1,4 @@
-name: Update Hermes HA Lite
+name: Update app catalog
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-concurrency: hermes-catalog-update
+concurrency: app-catalog-update
 
 jobs:
   discover:
@@ -44,6 +44,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - name: Publish a newer version to the catalog
         env:
           VERSION: ${{ needs.discover.outputs.version }}
@@ -72,4 +74,47 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update Hermes HA Lite to $VERSION" -- hermes/config.yaml README.md
+          git push origin HEAD:refs/heads/main
+
+  discover_apps:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      updates: ${{ steps.discover.outputs.updates }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Find newer images from successful publish runs
+        id: discover
+        env:
+          GH_TOKEN: ${{ secrets.APP_RELEASE_READER }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Set the APP_RELEASE_READER repository secret}"
+          updates=$(python3 .github/scripts/update-images.py discover)
+          printf 'updates=%s\n' "$updates" >> "$GITHUB_OUTPUT"
+
+  update_apps:
+    needs: [discover_apps, update]
+    if: ${{ !cancelled() && needs.discover_apps.result == 'success' && needs.discover_apps.outputs.updates != '{}' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Publish newer versions to the catalog
+        env:
+          UPDATES: ${{ needs.discover_apps.outputs.updates }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/update-images.py apply
+          if git diff --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update published Home Assistant app versions"
           git push origin HEAD:refs/heads/main
