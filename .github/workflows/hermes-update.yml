@@ -88,10 +88,10 @@ jobs:
       - name: Find newer images from successful publish runs
         id: discover
         env:
-          GH_TOKEN: ${{ secrets.APP_RELEASE_READER }}
+          APP_RELEASE_READER: ${{ secrets.APP_RELEASE_READER }}
         run: |
           set -euo pipefail
-          : "${GH_TOKEN:?Set the APP_RELEASE_READER repository secret}"
+          : "${APP_RELEASE_READER:?Set the APP_RELEASE_READER repository secret}"
           updates=$(python3 .github/scripts/update-images.py discover)
           printf 'updates=%s\n' "$updates" >> "$GITHUB_OUTPUT"
 

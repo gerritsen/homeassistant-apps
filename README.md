@@ -20,4 +20,4 @@ For a private image package, open **Settings → Apps → Install app → ⋮ �
 
 The [catalog update workflow](.github/workflows/hermes-update.yml) checks for published Hermes HA Lite releases and successful tagged image builds from the other six app publishers hourly. It advances the catalog versions and can also be run manually from Actions.
 
-Set the repository Actions secret `APP_RELEASE_READER` to a fine-grained GitHub token with **Actions: Read-only** on the six source repositories listed in the [update script](.github/scripts/update-images.py).
+The six app publishers create `published/<version>` tags after successful image checks. The `APP_RELEASE_READER` Actions secret is a JSON object mapping each source repository name in the [update script](.github/scripts/update-images.py) to its read-only SSH deploy key.

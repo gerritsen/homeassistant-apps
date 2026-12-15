@@ -3,7 +3,9 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
+from tempfile import TemporaryDirectory
 
 
 APPS = {
@@ -16,6 +18,7 @@ APPS = {
 }
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 VERSION_LINE = re.compile(rf'^version: (?P<quote>"?)(?P<version>{VERSION})(?P=quote)$', re.M)
+GITHUB_HOST_KEY = "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
 
 
 def version_key(version):
@@ -32,26 +35,34 @@ def read_manifest(app):
     return path, text, versions[0]
 
 
-def published_versions(repo):
-    endpoint = (
-        f"repos/gerritsen/{repo}/actions/workflows/publish.yml/runs"
-        "?event=push&status=success&per_page=100"
-    )
-    tags = subprocess.check_output(
-        ["gh", "api", "--paginate", endpoint, "--jq", ".workflow_runs[].head_branch"],
-        text=True,
-    )
-    for tag in tags.splitlines():
-        if re.fullmatch(rf"v{VERSION}", tag):
-            yield tag[1:]
+def published_versions(repo, private_key):
+    with TemporaryDirectory() as temporary:
+        key = Path(temporary) / "key"
+        hosts = Path(temporary) / "known_hosts"
+        key.touch(mode=0o600)
+        key.write_bytes((private_key.strip() + "\n").encode("ascii"))
+        hosts.write_text(GITHUB_HOST_KEY + "\n", encoding="ascii")
+        ssh = shlex.join([
+            "ssh", "-i", key.as_posix(), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+            "-o", "StrictHostKeyChecking=yes", "-o", f"UserKnownHostsFile={hosts.as_posix()}",
+        ])
+        tags = subprocess.check_output([
+            "git", "-c", f"core.sshCommand={ssh}", "ls-remote", "--refs", "--tags",
+            f"git@github.com:gerritsen/{repo}.git", "refs/tags/published/*",
+        ], text=True)
+    for line in tags.splitlines():
+        _, ref = line.split("\t", 1)
+        match = re.fullmatch(rf"refs/tags/published/({VERSION})", ref)
+        if match:
+            yield match[1]
 
 
-def discover():
+def discover(readers):
     updates = {}
     for app, repo in APPS.items():
         _, _, match = read_manifest(app)
         current = match["version"]
-        newest = max(published_versions(repo), key=version_key, default=current)
+        newest = max(published_versions(repo, readers[repo]), key=version_key, default=current)
         if version_key(newest) > version_key(current):
             updates[app] = newest
     return updates
@@ -75,6 +86,7 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["discover", "apply"])
     args = parser.parse_args()
     if args.command == "discover":
-        print(json.dumps(discover(), separators=(",", ":")))
+        readers = json.loads(os.environ["APP_RELEASE_READER"])
+        print(json.dumps(discover(readers), separators=(",", ":")))
     else:
         apply(json.loads(os.environ["UPDATES"]))
