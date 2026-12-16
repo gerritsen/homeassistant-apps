@@ -7,7 +7,7 @@ Home Assistant app definitions for prebuilt images published to GitHub Container
 | App | Image |
 | --- | --- |
 | [AI Usage Budget](ai_usage_budget/README.md) | `ghcr.io/gerritsen/homeassistant-ai-usage` |
-| [Hermes HA Lite](hermes/README.md) | `ghcr.io/gerritsen/hermes-ha-lite:1.0.4-1` |
+| [Hermes HA Lite](hermes/README.md) | `ghcr.io/gerritsen/hermes-ha-lite:1.0.5-1` |
 | [Home Assistant .NET](dot_net/README.md) | `ghcr.io/gerritsen/homeassistant-dotnet-app` |
 | [Let's Encrypt for Synology](synology_ssl/README.md) | `ghcr.io/gerritsen/homeassistant-letsencrypt-synology` |
 | [Plan Sharer](plan_sharer/README.md) | `ghcr.io/gerritsen/homeassistant-plan-sharer` |
