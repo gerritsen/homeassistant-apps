@@ -2,7 +2,8 @@ name: Update app catalog
 
 on:
   schedule:
-    - cron: '43 * * * *'
+    - cron: '0 0,6,12,18 * * *'
+      timezone: Europe/Amsterdam
   workflow_dispatch:
 
 permissions:

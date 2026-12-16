@@ -18,6 +18,6 @@ Home Assistant app definitions for prebuilt images published to GitHub Container
 
 For a private image package, open **Settings → Apps → Install app → ⋮ → Registries** and add `ghcr.io` with your GitHub username and a classic personal access token that has `read:packages`.
 
-The [catalog update workflow](.github/workflows/hermes-update.yml) checks for published Hermes HA Lite releases and successful tagged image builds from the other six app publishers hourly. It advances the catalog versions and can also be run manually from Actions.
+The [catalog update workflow](.github/workflows/hermes-update.yml) checks for published Hermes HA Lite releases and successful tagged image builds from the other six app publishers at 00:00, 06:00, 12:00, and 18:00 Amsterdam time. It advances the catalog versions and can also be run manually from Actions.
 
 The six app publishers create `published/<version>` tags after successful image checks. The `APP_RELEASE_READER` Actions secret is a JSON object mapping each source repository name in the [update script](.github/scripts/update-images.py) to its read-only SSH deploy key.
